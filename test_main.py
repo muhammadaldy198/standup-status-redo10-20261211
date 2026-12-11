@@ -15,6 +15,8 @@ assert "blocked" not in lower and "blocked on" not in lower, "blocked bucket imp
 # pivot constraints (redo10 anti-template)
 assert t.rstrip().endswith("works."), "last token is the verb pivot"
 assert "\n" not in t and "#" not in t, "single line, no PR token"
+# real revision: pin the unprimed verb pivot (works appears once, only at the end)
+assert lower.count("works") == 1 and t.rstrip().split()[-1] == "works.", "pivot must be withheld to the final token"
 for banned in ["127.0.0.1", "index.lock", "symlink", "healthz", "0/0", "guest", "localhost", "door", "password."]:
     assert banned not in lower, f"banned cluster: {banned}"
 # pivot word must not appear earlier (no priming/repeat)
